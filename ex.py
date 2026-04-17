@@ -1,3 +1,5 @@
+import copy
+
 students = {
     "Alice": {
         "age": 14,
@@ -34,6 +36,8 @@ students["Bob"]["grades"]["science"] = 82
 student_with_highest_average_score = ""
 highest_average_score = 0
 
+CUTOFF_MARK = 70
+
 for key, value in students.items(): # 0(n**2)
     sum_of_grade = 0;
     count = 1;
@@ -53,8 +57,13 @@ for key, value in students.items(): # 0(n**2)
 
 # Remove any subject less than 70
 
-for value in students.values():
-    for key, grade in value["grades"].items():
-        
+old_students = copy.deepcopy(students)
 
-print(f"Student with highest average score is : {student_with_highest_average_score}")
+for key, value in old_students.items():
+    for course, grade in value["grades"].items():
+        if grade < CUTOFF_MARK:
+            students[key]["grades"].pop(course)
+
+print(students)
+
+# print(f"Student with highest average score is : {student_with_highest_average_score}")
